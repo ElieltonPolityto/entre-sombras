@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d14">
+  <title>Entre Sombras · Design system</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/catalogo.css">
+</head>
+<body class="catalog">
+  <header class="catalog__top">
+    <a href="index.html" class="wordmark">Entre Sombras</a>
+    <nav aria-label="Seções do design system">
+      <a href="#fundamentos">Fundamentos</a>
+      <a href="#componentes">Componentes</a>
+      <a href="#cenas">Cenas</a>
+    </nav>
+  </header>
+  <main class="catalog__body">
+    <section class="catalog__hero" aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Entre<br>Sombras</h1>
+      <p>Design system para uma revelação ao vivo. A atmosfera noturna e o percurso em capítulos vêm do Kage. A tipografia, o marfim e as molduras âmbar vêm do NOIR.</p>
+      <a class="button button--primary" href="index.html">Abrir apresentação</a>
+    </section>
+
+    <section class="catalog__section" id="fundamentos" aria-labelledby="fundamentos-title">
+      <h2 id="fundamentos-title">Fundamentos</h2>
+      <h3>Cores</h3>
+      <dl class="swatches">
+        <div><span style="--swatch: var(--ink)"></span><dt>Azul-tinta</dt><dd>#070D14 · Fundo</dd></div>
+        <div><span style="--swatch: var(--panel)"></span><dt>Sombra</dt><dd>#101923 · Superfície</dd></div>
+        <div><span style="--swatch: var(--ivory)"></span><dt>Marfim</dt><dd>#F4E8D3 · Leitura</dd></div>
+        <div><span style="--swatch: var(--amber)"></span><dt>Âmbar</dt><dd>#EFBD72 · Ações e progresso</dd></div>
+        <div><span style="--swatch: var(--vermilion)"></span><dt>Vermelhão</dt><dd>#CF553D · Revelação</dd></div>
+      </dl>
+      <h3>Tipografia</h3>
+      <dl class="font-specimens">
+        <div><dt>Cinzel · títulos e pistas</dt><dd class="font-display">O caminho se abre.</dd></div>
+        <div><dt>Jost · texto, rótulos e controles</dt><dd class="font-body">Uma cena por vez. Uma pausa para palpites.</dd></div>
+        <div><dt>Georgia em itálico · frase de apoio</dt><dd class="font-lyric">Cinco pistas. Um nome em segredo.</dd></div>
+      </dl>
+    </section>
+
+    <section class="catalog__section" id="componentes" aria-labelledby="componentes-title">
+      <h2 id="componentes-title">Componentes</h2>
+      <dl class="component-specimens">
+        <div>
+          <dt>Ações</dt>
+          <dd><div class="sample-actions"><a href="#cenas" class="button button--primary">Ver cenas</a><a href="#fundamentos" class="button button--secondary">Voltar</a></div></dd>
+          <dd>Contorno em âmbar para a ação principal. O preenchimento âmbar marca a interação e o foco tem contorno em marfim. Os controles têm pelo menos 44 px de altura.</dd>
+        </div>
+        <div>
+          <dt>Numeração e progresso</dt>
+          <dd><span class="sample-index">Pista 01 / 05</span><span class="sample-track" aria-hidden="true">● ─ ○ ─ ○ ─ ○ ─ ○</span></dd>
+          <dd>As pistas são numeradas. Os pontos indicam a etapa atual da apresentação.</dd>
+        </div>
+        <div>
+          <dt>Moldura e leitura</dt>
+          <dd>Uma linha fina de âmbar define o quadro, com cantos marcados. O degradê escurece a imagem atrás da tipografia. As margens variam com a largura da tela.</dd>
+        </div>
+        <div>
+          <dt>Transição</dt>
+          <dd>A imagem entra em 560 ms. O conteúdo aparece em 420 ms com um deslocamento de 9 px. A preferência por movimento reduzido desativa as transições e usa uma versão estática da figurinha.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="catalog__section" id="cenas" aria-labelledby="cenas-title">
+      <h2 id="cenas-title">Cenas</h2>
+      <div class="scene-specimens">
+        <figure>
+          <img src="assets/cenas/jardim.webp" alt="Escadaria à noite com lanterna âmbar" width="1672" height="941" loading="lazy">
+          <figcaption><strong>Abertura e palpites</strong><span>O jardim recebe o grupo. A volta ao portal marca a pausa antes da revelação.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/cenas/lago.webp" alt="Lago escuro com o reflexo de um pavilhão" width="1672" height="941" loading="lazy">
+          <figcaption><strong>Pistas</strong><span>O lago e o jardim alternam com enquadramentos próprios. O texto ocupa a área de sombra.</span></figcaption>
+        </figure>
+        <figure>
+          <img src="assets/cenas/revelacao.webp" alt="Pavilhão sob folhas vermelhas e névoa" width="1672" height="941" loading="lazy">
+          <figcaption><strong>Revelação</strong><span>A luz vermelha domina a última cena. O nome e a mídia ficam lado a lado em telas largas.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

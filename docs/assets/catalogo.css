@@ -1,0 +1,82 @@
+.catalog { background: var(--ink); }
+
+.catalog a { color: inherit; }
+.catalog a.button { color: var(--ivory); }
+.catalog a.button--primary { color: var(--amber); }
+.catalog a.button:hover { color: var(--ink); }
+
+.catalog__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.7rem;
+  padding: 1.2rem var(--gutter);
+  border-bottom: 1px solid var(--edge-soft);
+}
+
+.catalog__top a { text-decoration: none; }
+.catalog__top a:hover { color: var(--amber); }
+.catalog__top nav { display: flex; gap: 1.2rem; flex-wrap: wrap; color: var(--muted); font-size: .89rem; }
+
+.catalog__body { max-width: 1640px; margin-inline: auto; padding: 0 var(--gutter); }
+
+.catalog__hero {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  min-height: min(37rem, 78vh);
+  margin-top: 2rem;
+  border: 1px solid var(--edge);
+  padding: clamp(1.4rem, 6vw, 6rem);
+  background: linear-gradient(90deg, #050a11e8, #050a1157 76%), url("cenas/jardim.webp") 60% center / cover;
+}
+
+.catalog__hero h1,
+.catalog__section h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.catalog__hero h1 { font-size: clamp(2.65rem, 8vw, 7.5rem); letter-spacing: -.045em; }
+.catalog__hero p { max-width: 43ch; margin: 1rem 0 1.55rem; font-size: clamp(.98rem, 1.6vw, 1.24rem); line-height: 1.55; }
+
+.catalog__section { padding: clamp(2rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--edge-soft); }
+.catalog__section h2 { font-size: clamp(2.1rem, 4.5vw, 4.6rem); }
+.catalog__section h3 { margin: 2rem 0 .8rem; color: var(--amber); font-size: .8rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.catalog__section dd { margin: 0; color: var(--muted); }
+.catalog__section dt { color: var(--ivory); }
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.swatches span { display: block; height: 56px; margin-bottom: .55rem; border: 1px solid var(--edge-soft); background: var(--swatch); }
+.swatches dd { font-size: .83rem; }
+
+.font-specimens, .component-specimens { display: grid; gap: 1rem; margin: 0; }
+.font-specimens > div, .component-specimens > div { border-top: 1px solid var(--edge-soft); padding-top: .85rem; }
+.font-specimens dt, .component-specimens dt { color: var(--amber); font-size: .8rem; }
+.font-specimens dd { margin-top: .2rem; color: var(--ivory); }
+.font-display { font: 400 clamp(1.4rem, 4.2vw, 3.6rem) var(--display); }
+.font-body { font-size: clamp(1rem, 2.2vw, 1.6rem); }
+.font-lyric { font: italic clamp(1rem, 2.2vw, 1.5rem) var(--lyric); }
+
+.component-specimens { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.75rem; margin-top: 1.55rem; }
+.component-specimens dt { margin-bottom: .7rem; }
+.component-specimens dd { max-width: 47ch; line-height: 1.55; }
+.sample-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: .65rem; }
+.sample-index { display: block; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; }
+.sample-track { display: block; color: var(--amber); margin-bottom: .45rem; }
+
+.scene-specimens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 1.2rem; margin-top: 1.55rem; }
+.scene-specimens figure { margin: 0; border: 1px solid var(--edge-soft); background: var(--panel); }
+.scene-specimens img { display: block; width: 100%; height: auto; }
+.scene-specimens figcaption { display: grid; gap: .35rem; padding: 1rem; }
+.scene-specimens figcaption strong { font-family: var(--display); font-weight: 500; }
+.scene-specimens figcaption span { color: var(--muted); font-size: .95rem; line-height: 1.5; }

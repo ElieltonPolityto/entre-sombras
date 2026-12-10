@@ -1,0 +1,335 @@
+.presentation {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  --jardim: url("cenas/jardim.webp");
+  --lago: url("cenas/lago.webp");
+  --pavilhao: url("cenas/revelacao.webp");
+}
+
+.frame {
+  position: absolute;
+  z-index: 2;
+  inset: var(--frame);
+  border: 1px solid var(--edge);
+  pointer-events: none;
+}
+
+.frame i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: solid var(--amber);
+}
+
+.frame i:nth-child(1) { top: -3px; left: -3px; border-width: 1px 0 0 1px; }
+.frame i:nth-child(2) { top: -3px; right: -3px; border-width: 1px 1px 0 0; }
+.frame i:nth-child(3) { bottom: -3px; left: -3px; border-width: 0 0 1px 1px; }
+.frame i:nth-child(4) { bottom: -3px; right: -3px; border-width: 0 1px 1px 0; }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(var(--frame) + 60px);
+  padding: var(--frame) calc(var(--frame) + clamp(13px, 2.1vw, 34px)) 0;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border: 1px solid transparent;
+  background: rgb(7 13 20 / 28%);
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+.icon-button:hover { border-color: var(--edge); color: var(--amber); }
+
+.chapters {
+  display: grid;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.chapter {
+  --scene-image: var(--jardim);
+  --scene-position: center;
+  --scene-size: cover;
+  --scene-shade: linear-gradient(90deg, rgb(3 8 13 / 58%), transparent 76%);
+  display: grid;
+  align-content: center;
+  padding: clamp(28px, 7vh, 88px) var(--gutter);
+}
+
+.chapter::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(0deg, rgb(3 7 11 / 91%), transparent 28%, transparent 81%, rgb(3 7 11 / 70%)),
+    var(--scene-shade),
+    var(--scene-image) var(--scene-position) / var(--scene-size) no-repeat;
+  animation: scene-in var(--scene-time) var(--ease) both;
+}
+
+@keyframes scene-in { from { opacity: .16; } to { opacity: 1; } }
+
+.chapter__content { animation: type-in var(--type-time) var(--ease) both; }
+
+@keyframes type-in {
+  from { opacity: .2; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter [tabindex="-1"]:focus { outline: none; }
+
+.cover-title,
+.clue-title,
+.guess-title,
+.reveal-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-shadow: 0 3px 30px rgb(0 0 0 / 73%);
+}
+
+.cover-title {
+  font-size: clamp(3.65rem, 9.05vw, 10.5rem);
+  line-height: .93;
+  letter-spacing: -.048em;
+  text-transform: uppercase;
+}
+
+.cover-title span { display: block; }
+
+.subtitle {
+  margin: 1.35rem 0 1.9rem;
+  color: var(--ivory);
+  font: italic clamp(1.02rem, 1.7vw, 1.72rem) / 1.4 var(--lyric);
+  text-shadow: 0 2px 14px #000;
+}
+
+.chapter--clue,
+.chapter--guess {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 4vw, 64px);
+  padding-block: clamp(14px, 3vh, 38px);
+}
+
+.chapter--clue {
+  --scene-shade: linear-gradient(90deg, rgb(3 8 13 / 78%), rgb(3 8 13 / 17%) 79%, transparent);
+}
+[data-scene="pond"], [data-scene="reflection"], [data-scene="cold"] { --scene-image: var(--lago); }
+[data-scene="mist"] { --scene-position: 70% 46%; --scene-size: max(108%, 178svh) auto; }
+[data-scene="reflection"] { --scene-position: 67% 71%; --scene-size: max(109%, 178svh) auto; }
+[data-scene="lantern"] { --scene-position: 78% 64%; --scene-size: max(111%, 178svh) auto; }
+[data-scene="cold"] { --scene-shade: linear-gradient(90deg, #03080deb, rgb(7 18 31 / 35%)); }
+
+.clue-index {
+  display: flex;
+  align-items: center;
+  gap: .58rem;
+  margin: 0 0 1.25rem;
+  color: var(--amber);
+  font-size: .83rem;
+  font-weight: 500;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.clue-index span { color: var(--muted); }
+.clue-index::after { width: 3.4rem; height: 1px; margin-left: .2rem; background: var(--edge); content: ""; }
+
+.clue-title {
+  max-width: 25ch;
+  font-size: clamp(2.1rem, min(4.6vw, 7.8svh), 5.6rem);
+  line-height: 1.11;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.clue-sticker {
+  display: block;
+  width: min(29vw, 52svh, 360px);
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 42%));
+}
+
+.clue-sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chapter--guess {
+  --scene-position: 69% center;
+  --scene-shade: radial-gradient(ellipse at center, rgb(4 10 15 / 81%), rgb(4 10 15 / 25%) 73%);
+}
+
+.chapter--guess .chapter__content {
+  display: grid;
+  justify-items: start;
+  gap: clamp(12px, 2.2vh, 24px);
+}
+
+.guess-title {
+  max-width: 16ch;
+  font-size: clamp(2.85rem, 6.65vw, 7.15rem);
+  line-height: 1.06;
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+
+.chapter--reveal {
+  --scene-image: var(--pavilhao);
+  --scene-shade: linear-gradient(90deg, rgb(17 4 6 / 70%), rgb(17 4 6 / 17%) 79%);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 5vw, 90px);
+}
+
+.chapter--reveal .chapter__content { grid-column: 2; grid-row: 1; }
+
+.reveal-title {
+  font-size: clamp(4.2rem, 10.4vw, 12.25rem);
+  line-height: .96;
+  letter-spacing: -.04em;
+}
+
+.chapter--reveal .subtitle { margin: 1.15rem 0; }
+
+.signoff {
+  max-width: 39ch;
+  margin: 0;
+  color: var(--ivory);
+  font-size: clamp(1rem, 1.42vw, 1.4rem);
+  line-height: 1.52;
+  text-wrap: pretty;
+  text-shadow: 0 2px 12px #000;
+}
+
+.signoff::before {
+  display: block;
+  width: 4.4rem;
+  height: 1px;
+  margin-block: 1.4rem 1rem;
+  background: var(--amber);
+  content: "";
+}
+
+.sticker {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(34vw, 440px, 65svh);
+  max-width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  justify-self: center;
+  filter: drop-shadow(0 18px 35px rgb(0 0 0 / 48%));
+  animation: type-in var(--scene-time) var(--ease) both;
+}
+
+.sticker picture,
+.sticker img {
+  width: 100%;
+  height: 100%;
+}
+
+.sticker picture {
+  grid-area: 1 / 1;
+  transition: opacity var(--type-time) var(--ease), visibility 0s;
+}
+
+.sticker picture[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--type-time);
+}
+
+.sticker img { display: block; object-fit: contain; }
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .65rem;
+  padding: 0 calc(var(--frame) + clamp(13px, 2.1vw, 34px)) calc(var(--frame) + 13px);
+  min-height: calc(var(--frame) + 63px);
+}
+
+.controls [data-action="previous"] { grid-area: 1 / 1; justify-self: start; }
+.controls__forward { grid-area: 1 / 3; justify-self: end; }
+
+.track {
+  position: relative;
+  grid-area: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: clamp(102px, 17vw, 242px);
+}
+
+.track::before {
+  position: absolute;
+  inset: 50% 4px auto;
+  height: 1px;
+  background: var(--edge);
+  content: "";
+}
+
+.track i {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.track i[data-current] {
+  background: var(--amber);
+  box-shadow: 0 0 9px rgb(239 189 114 / 60%);
+  transform: scale(1.2);
+}
+
+@media (max-width: 650px) {
+  .presentation { --gutter: clamp(24px, 7vw, 44px); }
+  .masthead { min-height: calc(var(--frame) + 55px); }
+  .wordmark { font-size: .68rem; letter-spacing: .26em; }
+  .chapter { --scene-size: cover; --scene-position: 61% center; }
+  .chapter--cover {
+    --scene-shade: linear-gradient(90deg, rgb(3 8 13 / 75%), rgb(3 8 13 / 15%));
+  }
+  .cover-title { font-size: clamp(2.55rem, 12.5vw, 5.5rem); }
+  .clue-title { font-size: clamp(1.25rem, 5.8vw, 2.4rem); }
+  .guess-title { font-size: clamp(1.45rem, 7.2vw, 3.1rem); }
+  .clue-sticker { width: min(28vw, 42svh, 175px); }
+  .chapter--reveal { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 26px; }
+  .chapter--reveal .chapter__content { grid-column: 1; grid-row: 2; }
+  .chapter--reveal .subtitle { margin-block: .7rem; }
+  .reveal-title { font-size: clamp(3.5rem, 16vw, 6rem); }
+  .sticker { width: min(64vw, 250px, 32svh); }
+  .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .95rem .6rem; }
+  .controls__forward { grid-area: 1 / 2; }
+  .track { grid-area: 2 / 1 / 2 / -1; justify-self: center; }
+  .controls .button { padding-inline: .75rem; font-size: .66rem; letter-spacing: .12em; gap: .45rem; }
+}
+
+@media (max-height: 455px) and (min-width: 651px) {
+  .chapter { padding-block: 18px; }
+  .cover-title { font-size: clamp(2.9rem, 8.6vh, 5rem); }
+  .clue-title, .guess-title { font-size: clamp(2rem, 8vh, 4rem); }
+  .subtitle { margin-block: .7rem; }
+  .reveal-title { font-size: clamp(3rem, 13vh, 6rem); }
+  .sticker { width: min(28vw, 47vh); }
+}

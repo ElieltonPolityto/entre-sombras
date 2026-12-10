@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d14">
+  <meta name="description" content="Cinco pistas. Um nome em segredo.">
+  <title>Entre Sombras · Amigo secreto</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/cenas/jardim.webp" as="image">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/entre-sombras.css">
+  <script src="assets/apresentacao.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M3 12h17m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+    </symbol>
+    <symbol id="contract" viewBox="0 0 24 24">
+      <path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5" />
+    </symbol>
+    <symbol id="restart" viewBox="0 0 24 24">
+      <path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6" />
+    </symbol>
+  </svg>
+
+  <div class="presentation" data-chapter="cover">
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header class="masthead">
+      <span class="wordmark">Amigo secreto</span>
+      <button class="icon-button" type="button" id="fullscreen" aria-label="Entrar em tela cheia" title="Tela cheia (F)" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#expand"></use></svg>
+      </button>
+    </header>
+
+    <main class="chapters">
+      <section class="chapter chapter--cover" data-scene="garden" aria-labelledby="cover-title">
+        <div class="chapter__content">
+          <h1 class="cover-title" id="cover-title" tabindex="-1"><span>Entre</span> <span>Sombras</span></h1>
+          <p class="subtitle">Cinco pistas. Um nome em segredo.</p>
+          <button class="button button--primary" type="button" data-action="next">
+            Começar <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>
+          </button>
+          <noscript><p>Ative o JavaScript no navegador para avançar pelas pistas.</p></noscript>
+        </div>
+      </section>
+
+      <section class="chapter chapter--clue" data-scene="pond" aria-labelledby="clue-1" hidden>
+        <div class="chapter__content">
+          <p class="clue-index">Pista 01 <span>/</span> 05</p>
+          <h2 class="clue-title" id="clue-1" tabindex="-1">Quando tudo perde o compasso, alguém encontra o ritmo.</h2>
+        </div>
+        <img class="clue-sticker" src="assets/cenas/cheira.webp" width="512" height="512" alt="Isso não me cheira bem." decoding="async">
+      </section>
+      <section class="chapter chapter--clue" data-scene="mist" aria-labelledby="clue-2" hidden>
+        <div class="chapter__content">
+          <p class="clue-index">Pista 02 <span>/</span> 05</p>
+          <h2 class="clue-title" id="clue-2" tabindex="-1">Bem antes disso, já sabia girar sem perder o eixo.</h2>
+        </div>
+        <picture class="clue-sticker">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/cenas/japa-estatica.webp">
+          <img src="assets/cenas/japa.webp" width="512" height="512" alt="Pessoa de óculos escuros e blusa rosa dançando." decoding="async">
+        </picture>
+      </section>
+      <section class="chapter chapter--clue" data-scene="reflection" aria-labelledby="clue-3" hidden>
+        <div class="chapter__content">
+          <p class="clue-index">Pista 03 <span>/</span> 05</p>
+          <h2 class="clue-title" id="clue-3" tabindex="-1">Se o rolê fosse excursão, ela já tinha mandado dois adultos sentarem separados.</h2>
+        </div>
+        <picture class="clue-sticker">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/cenas/soco-estatica.webp">
+          <img src="assets/cenas/soco.webp" width="512" height="512" alt="Criança de camiseta azul em pose de luta." decoding="async">
+        </picture>
+      </section>
+      <section class="chapter chapter--clue" data-scene="lantern" aria-labelledby="clue-4" hidden>
+        <div class="chapter__content">
+          <p class="clue-index">Pista 04 <span>/</span> 05</p>
+          <h2 class="clue-title" id="clue-4" tabindex="-1">Num encontro, ela ouve ‘amai o próximo’. Aí chega no condomínio e entende por que isso precisou virar mandamento.</h2>
+        </div>
+        <img class="clue-sticker" src="assets/cenas/pressao.webp" width="512" height="512" alt="A pressão é bruta e o piloto é jovem." decoding="async">
+      </section>
+      <section class="chapter chapter--clue" data-scene="cold" aria-labelledby="clue-5" hidden>
+        <div class="chapter__content">
+          <p class="clue-index">Pista 05 <span>/</span> 05</p>
+          <h2 class="clue-title" id="clue-5" tabindex="-1">Quando o frio manda recuar, alguém só pergunta quem vem junto.</h2>
+        </div>
+        <img class="clue-sticker" src="assets/cenas/brunoemarrone.webp" width="512" height="512" alt="Põe na conta da loucura." decoding="async">
+      </section>
+
+      <section class="chapter chapter--guess" data-scene="threshold" aria-labelledby="guess-title" hidden>
+        <div class="chapter__content">
+          <h2 class="guess-title" id="guess-title" tabindex="-1">Qual é o seu palpite?</h2>
+          <button class="button button--primary" type="button" data-action="next">
+            Revelar <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>
+          </button>
+        </div>
+        <img class="clue-sticker" src="assets/cenas/galinha.webp" width="512" height="512" alt="Uma galinha diante do espelho pergunta: Quem é a minha guerreira?" decoding="async">
+      </section>
+
+      <section class="chapter chapter--reveal" data-scene="reveal" aria-labelledby="reveal-title" hidden>
+        <div class="sticker" data-reveal-images>
+          <picture aria-hidden="false">
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/cenas/bora-bora-estatica.webp">
+            <img src="assets/cenas/bora-bora.webp" width="342" height="342" alt="Figurinha da piscina com a legenda Bora? Bora!!!" decoding="async">
+          </picture>
+          <picture aria-hidden="true">
+            <img src="assets/cenas/sarah1.webp" width="512" height="512" alt="Foto da Sarah." decoding="async">
+          </picture>
+        </div>
+        <div class="chapter__content">
+          <h2 class="reveal-title" id="reveal-title" tabindex="-1">Sarah</h2>
+          <p class="subtitle">Bora? Bora!!!</p>
+          <p class="signoff">Quando os pais perdem o juízo no rolê, ela põe ordem na casa. Na chácara, foi ela quem mergulhou de cabeça, no frio e de roupa.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls">
+      <button class="button button--secondary" type="button" data-action="previous" hidden>
+        <svg class="icon icon--back" aria-hidden="true"><use href="#arrow"></use></svg> Voltar
+      </button>
+      <div class="track" aria-hidden="true">
+        <i data-current></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button class="button button--secondary controls__forward" type="button" data-action="next" id="next-clue" hidden>
+        <span>Próxima pista</span> <svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg>
+      </button>
+      <button class="button button--secondary controls__forward" type="button" data-action="restart" hidden>
+        Recomeçar <svg class="icon" aria-hidden="true"><use href="#restart"></use></svg>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>
